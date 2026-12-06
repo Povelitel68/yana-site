@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,6 +7,7 @@ html
 <title>Яна Шатц — поэтесса · Артистка · Ведущая</title>
 <meta name="description" content="Яна Шатц — поэтесса, артистка и ведущая. Авторские поэтические вечера, стендап-поэзия 18+, кабаре, мюзиклы, спектакли. Об этом вслух не говорят.">
 <meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/png" href="images/optimized/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Italiana&family=Inter:wght@200;300;400;500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -18,8 +18,8 @@ html
     --bg-3: #050505;
     --white: #f6f4f0;
     --white-soft: #cfcbc4;
-    --white-dim: #7d7a75;
-    --red: #B0182E;
+    --white-dim: #8f8b84;
+    --red: #c72a41;
     --red-bright: #d11e37;
     --gold: #C9A961;
     --gold-soft: #E0C88A;
@@ -46,7 +46,10 @@ html
   }
   img { max-width: 100%; display: block; }
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
+  main { display: block; }
+  .hero, .section { scroll-margin-top: 80px; }
   ::selection { background: var(--red); color: #fff; }
 
   @media (hover: hover) and (pointer: fine) {
@@ -92,10 +95,10 @@ html
   .eyebrow::before { content: ''; width: 24px; height: var(--line-hair); background: var(--gold); display: inline-block; opacity: 0.8; }
   .section__title { font-family: var(--font-display); font-size: clamp(2.2rem, 5.5vw, 4.6rem); font-weight: 300; line-height: 1; letter-spacing: 0.01em; color: var(--white); }
   .section__title em { font-style: italic; color: var(--red); font-weight: 300; }
-  .body-text { font-size: 0.98rem; line-height: 1.95; color: var(--white-soft); font-weight: 300; }
+  .body-text { font-size: 1rem; line-height: 1.8; color: var(--white-soft); font-weight: 300; max-width: 68ch; }
 
   .header {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
     padding: 26px 0;
     transition: all .5s ease;
     border-bottom: var(--line-hair) solid transparent;
@@ -127,7 +130,7 @@ html
   .social-icon svg { width: 15px; height: 15px; }
 
   .hamburger {
-    display: none; width: 40px; height: 40px; background: transparent;
+    display: none; width: 44px; height: 44px; background: transparent;
     border: none; flex-direction: column; align-items: center; justify-content: center;
     gap: 6px; z-index: 200; position: relative;
   }
@@ -184,8 +187,14 @@ html
   .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 78% 22%, rgba(176, 24, 46, 0.07), transparent 55%); pointer-events: none; }
   .hero__inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 2; }
   .hero__content { max-width: 620px; }
-  .hero__eyebrow { display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
-  .hero__eyebrow .eyebrow { display: inline-flex; }
+  .hero__eyebrow { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 40px; }
+  .hero__eyebrow .eyebrow {
+    display: flex; width: 100%; min-height: 24px;
+    font-size: clamp(0.55rem, 1.8vw, 0.68rem);
+    letter-spacing: clamp(0.18em, 0.45vw, 0.45em);
+    line-height: 1.5; white-space: nowrap;
+  }
+  .hero__eyebrow .eyebrow::before { flex: 0 0 24px; }
   .hero__title { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 300; line-height: 0.92; letter-spacing: 0.06em; color: var(--white); margin-bottom: 44px; }
   .hero__manifest {
     font-family: var(--font-hand);
@@ -409,7 +418,7 @@ html
   .service-card:hover { transform: translateY(-6px); border-color: rgba(201, 169, 97, 0.5); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); }
   .service-card:hover::before { transform: scaleX(1); }
   .service-card__title { font-family: var(--font-display); font-size: 2.2rem; font-weight: 300; margin-bottom: 22px; }
-  .service-card__text { color: var(--white-soft); font-size: 0.94rem; margin-bottom: 32px; line-height: 1.9; }
+  .service-card__text { color: var(--white-soft); font-size: 1rem; margin-bottom: 32px; line-height: 1.8; }
   .service-card__list { list-style: none; margin-bottom: 8px; }
   .service-card__list li { color: var(--white-dim); font-size: 0.88rem; padding: 12px 0; border-bottom: var(--line-hair) solid var(--line-soft); position: relative; padding-left: 26px; }
   .service-card__list li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 0.9rem; top: 12px; opacity: 0.7; }
@@ -504,11 +513,15 @@ html
     color: var(--red);
     font-weight: 300;
   }
+  .show-card__title em.show-card__accent {
+    display: inline-block;
+    white-space: nowrap;
+  }
 
   .show-card__text {
     font-size: 1rem;
     color: var(--white-soft);
-    line-height: 1.9;
+    line-height: 1.8;
     margin-bottom: 36px;
   }
 
@@ -753,9 +766,35 @@ html
     .lightbox__img { max-height: 82vh; }
   }
 
+  .gallery-carousel__item:focus-visible,
+  .show-card__gallery-item:focus-visible { outline-offset: -4px; }
+  .play-btn, .show-card__link { min-height: 44px; }
+  .logo { min-height: 44px; justify-content: center; }
+  .contacts__value { overflow-wrap: anywhere; }
+
   .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.1s ease, transform 1.1s ease; }
   .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    .contacts__buttons .btn { width: 100%; padding: 17px 18px; text-align: center; letter-spacing: 0.22em; }
+    .contacts__value { font-size: clamp(1.2rem, 6vw, 1.5rem); }
+    .hero__eyebrow { gap: 8px; margin-bottom: 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal, .mobile-menu__link, .mobile-menu__cta, .mobile-menu__caption {
+      opacity: 1; transform: none;
+    }
+    .marquee__track { animation: none; }
+  }
 </style>
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -764,11 +803,11 @@ html
 
 <header class="header" id="header">
   <div class="container header__inner">
-    <a href="#" class="logo">
+    <a href="#hero" class="logo" aria-label="Яна Шатц — к началу страницы">
       <span class="logo__main">YANA SCHATZ</span>
       <span class="logo__sub">Project</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="Основная навигация">
       <a href="#about" class="nav__link">О проекте</a>
       <a href="#services" class="nav__link">Направления</a>
       <a href="#shows" class="nav__link">Шоу</a>
@@ -785,14 +824,14 @@ html
       <a href="https://vk.ru/yana_schatz" target="_blank" rel="noopener" class="social-icon" aria-label="ВКонтакте">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 17c-5 0-8-3.5-8-8h2.5c0 3 1.5 5 3.5 5.5V9h2.5v4c2-.3 3.5-2.2 4-4h2.5c-.4 2.5-2 4.5-4 5 2 .4 3.7 2.5 4 5h-2.5c-.3-2-2-3.5-4-3.7V19h-.5v-2z"/></svg>
       </a>
-      <button class="hamburger" id="hamburger" aria-label="Меню">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Меню сайта" aria-hidden="true">
   <div class="mobile-menu__inner">
     <a href="#about" class="mobile-menu__link">О проекте</a>
     <a href="#services" class="mobile-menu__link">Направления</a>
@@ -804,6 +843,7 @@ html
   </div>
 </div>
 
+<main id="main">
 <section class="hero" id="hero">
   <div class="container hero__inner">
     <div class="hero__content">
@@ -817,7 +857,7 @@ html
     </div>
     <div class="hero__photo-wrap">
       <div class="hero__photo-inner" id="heroPhoto">
-        <img src="images/img-2468.png" alt="Яна Шатц — портрет" class="hero__photo">
+        <img loading="eager" decoding="async" fetchpriority="high" src="images/optimized/img-2468.webp" alt="Яна Шатц — портрет" class="hero__photo">
       </div>
     </div>
   </div>
@@ -841,8 +881,8 @@ html
 <section class="afisha">
   <div class="container afisha__inner">
     <p class="eyebrow reveal">Афиша</p>
-    <a href="images/afisha.JPG" target="_blank" rel="noopener" class="afisha__link reveal">
-      <img src="images/afisha.JPG" alt="Афиша — Яна Шатц" class="afisha__img">
+    <a href="images/optimized/afisha.webp" target="_blank" rel="noopener" class="afisha__link reveal">
+      <img loading="lazy" decoding="async" src="images/optimized/afisha.webp" alt="Афиша — Яна Шатц" class="afisha__img">
     </a>
     <p class="afisha__caption reveal">Нажми, чтобы открыть в полном размере</p>
   </div>
@@ -851,8 +891,8 @@ html
 <section class="about section" id="about">
   <div class="container about__inner">
     <div class="about__photo reveal">
-      <img src="images/Yana.png" alt="Яна Шатц" class="about__img">
-      <button class="play-btn" id="playBtn" aria-label="Слушать голос">
+      <img loading="lazy" decoding="async" src="images/optimized/Yana.webp" alt="Яна Шатц" class="about__img">
+      <button class="play-btn" id="playBtn" type="button" aria-label="Слушать голос" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
         <span class="play-btn__text">Слушать голос</span>
         <span class="play-btn__dot"></span>
@@ -871,10 +911,10 @@ html
         Проект мультиканальный, но каждый формат 18+. И не потому, что это что-то запретное, а потому что это затрагивает взрослые темы.
       </p>
       <p class="body-text reveal">
-        «Об этом вслух не говорят» — это первые слова, с которых начинаются мои перформансы. Проект уникален тем, что нет аналогов. Он может быть как индивидуальной программой, так и вписаться в любой формат. Будь то корпоратив, день рождения, девичник или просто вечер в ресторане. Коллаборация с любыми артистами, музыкальными инструментами. Для каждого события используется индивидуальный подход и программа.
+        «Об этом вслух не говорят» — это первые слова, с которых начинаются мои перформансы. Проект уникален тем, что у него нет аналогов. Он может быть как индивидуальной программой, так и частью любого формата: будь то корпоратив, день рождения, девичник или просто вечер в ресторане. Возможна коллаборация с любыми артистами и музыкальными инструментами. Для каждого события используется индивидуальный подход и создаётся уникальная программа.
       </p>
       <p class="body-text reveal">
-        Все стихотворения лёгкие и с юмором — вам не придётся думать, только созидать и наслаждаться.
+        «Стихотворения лёгкие и ироничные — просто слушайте и наслаждайтесь».
       </p>
       <p class="about__quote reveal">Об этом вслух не говорят.</p>
     </div>
@@ -892,36 +932,36 @@ html
   <div class="gallery-carousel reveal" id="galleryCarousel">
     <div class="gallery-carousel__track" id="galleryTrack">
 
-      <figure class="gallery-carousel__item"><img src="images/IMG_2788.WEBP" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_2789.WEBP" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_2787.JPG" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_213811.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_213849.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/eQkjnxHFN6Y.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/Nov.JPG" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_211601.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_211753.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_212101.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_212211.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IaKe-DAR2GQ.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_212533.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/LY0eSVKLmvE.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/PcGitWjGLMA.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_212616.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_2786.WEBP" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_213030.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/ud39vwLH0Mc.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_212713.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_213112.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/ro-IRyYLz4E.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_212837.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_213217.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_213358.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_213457.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_213616.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/_OA0T6sMp9g.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/IMG_20261016_213646.jpg" alt="Яна Шатц"></figure>
-      <figure class="gallery-carousel__item"><img src="images/D5bnlJRz2yw.jpg" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_2788.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_2789.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_2787.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_213811.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_213849.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/eQkjnxHFN6Y.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/Nov.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_211601.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_211753.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_212101.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_212211.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/laKe-DAR2GQ.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_212533.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/LY0eSVKLmvE.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/PcGitWjGLMA.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_212616.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_2786.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_213030.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/ud39vwLH0Mc.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_212713.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_213112.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/ro-lRyYLz4E.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_212837.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_213217.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_213358.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_213457.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_213616.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/_OA0T6sMp9g.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/IMG_20261016_213646.webp" alt="Яна Шатц"></figure>
+      <figure class="gallery-carousel__item"><img loading="lazy" decoding="async" src="images/optimized/D5bnlJRz2yw.webp" alt="Яна Шатц"></figure>
 
     </div>
   </div>
@@ -937,7 +977,7 @@ html
     <div class="clip__grid">
       <div class="clip__item reveal">
         <div class="clip__wrap">
-          <video class="clip__video" controls preload="metadata" playsinline>
+          <video class="clip__video" controls preload="metadata" playsinline poster="images/optimized/video-2-poster.webp" aria-label="Видео: Дерзкий контраст. Со вкусом.">
             <source src="images/Video-2(1).mp4#t=0.1" type="video/mp4">
             Ваш браузер не поддерживает видео.
           </video>
@@ -950,7 +990,7 @@ html
 
       <div class="clip__item reveal">
         <div class="clip__wrap">
-          <video class="clip__video" id="eventVideo" controls preload="metadata" playsinline>
+          <video class="clip__video" id="eventVideo" controls preload="metadata" playsinline poster="images/optimized/video-1-poster.webp" aria-label="Видео с мероприятия Яны Шатц">
             <source src="images/Video-1.mp4" type="video/mp4">
             Ваш браузер не поддерживает видео.
           </video>
@@ -985,11 +1025,11 @@ html
       <article class="service-card reveal">
         <h3 class="service-card__title">Ведущая</h3>
         <p class="service-card__text">
-          Хочу так — как не у всех! Моя задача — создать пространство, где каждый гость почувствует себя комфортно и раскованно. Где рождаются искренние разговоры, а смех звучит чаще, чем звяканье бокалов. Будь то девичник или масштабная вечеринка компании, я наполняю вечер эмоциями через авторский подход и живое общение. Я не читаю сценарий с листа, а создаю уникальный формат для каждого события. Это сочетание стендапа, поэзии и импровизации, аналогов которому нет в индустрии праздников. Мой формат — это когда гости уходят с улыбками и новыми историями для друзей. А кто-то может и узнает себя…
+          Хочу так, как не у всех! Моя задача — создать пространство, где каждый гость почувствует себя комфортно и раскованно. Где рождаются искренние разговоры, а смех звучит чаще, чем звяканье бокалов. Будь то девичник или масштабная вечеринка компании — я наполняю вечер эмоциями через авторский подход и живое общение. Я не читаю сценарий с листа, а создаю уникальный формат для каждого события. Это сочетание стендапа, поэзии и импровизации, аналогов которому нет в индустрии праздников. Мой формат — это когда гости уходят с улыбками и новыми историями для друзей. А кто-то, может, и узнает себя…
         </p>
         <ul class="service-card__list">
           <li>Корпоративы</li>
-          <li>Девишники</li>
+          <li>Девичники</li>
           <li>Вечеринки</li>
           <li>Дни рождения</li>
         </ul>
@@ -1009,7 +1049,7 @@ html
 
       <article class="show-card reveal">
         <div class="show-card__media">
-          <img src="images/Avtorskie.png" alt="Авторские шоу">
+          <img loading="lazy" decoding="async" src="images/optimized/Avtorskie.webp" alt="Авторские шоу">
         </div>
         <div class="show-card__body">
           <p class="show-card__tag">Авторские шоу</p>
@@ -1029,17 +1069,17 @@ html
 
       <article class="show-card reveal">
         <div class="show-card__media">
-          <img src="images/vcAqE3H4tDQ.jpg" alt="Веду ваши события">
+          <img loading="lazy" decoding="async" src="images/optimized/vcAqE3H4tDQ.webp" alt="Веду ваши события">
         </div>
         <div class="show-card__body">
           <p class="show-card__tag">Веду ваши события</p>
-          <h3 class="show-card__title">Ваш вечер — <em>как не у всех</em></h3>
+          <h3 class="show-card__title">Ваш вечер — <em class="show-card__accent">как не у всех</em></h3>
           <p class="show-card__text">
             Веду мероприятия как авторское шоу — с юмором, интерактивом и живым общением. Не сценарий с листа. Создаю пространство, где каждый гость чувствует себя комфортно и раскованно, а смех звучит чаще, чем звяканье бокалов.
           </p>
           <ul class="show-card__list">
             <li>Корпоративы</li>
-            <li>Девишники</li>
+            <li>Девичники</li>
             <li>Дни рождения</li>
             <li>Вечеринки</li>
           </ul>
@@ -1049,17 +1089,17 @@ html
 
       <article class="show-card reveal" data-gallery="collab">
         <div class="show-card__gallery">
-          <div class="show-card__gallery-item" data-src="images/IMG_20261011_211408.jpg">
-            <img src="images/IMG_20261011_211408.jpg" alt="Коллаборация">
+          <div class="show-card__gallery-item" data-src="images/optimized/IMG_20261011_211408.webp">
+            <img loading="lazy" decoding="async" src="images/optimized/IMG_20261011_211408.webp" alt="Коллаборация">
           </div>
-          <div class="show-card__gallery-item" data-src="images/IMG_20261011_211746.jpg">
-            <img src="images/IMG_20261011_211746.jpg" alt="Коллаборация">
+          <div class="show-card__gallery-item" data-src="images/optimized/IMG_20261011_211746.webp">
+            <img loading="lazy" decoding="async" src="images/optimized/IMG_20261011_211746.webp" alt="Коллаборация">
           </div>
-          <div class="show-card__gallery-item" data-src="images/gtV3NduAQ8U.jpg">
-            <img src="images/gtV3NduAQ8U.jpg" alt="Коллаборация">
+          <div class="show-card__gallery-item" data-src="images/optimized/gtV3NduAQ8U.webp">
+            <img loading="lazy" decoding="async" src="images/optimized/gtV3NduAQ8U.webp" alt="Коллаборация">
           </div>
-          <div class="show-card__gallery-item" data-src="images/Av5srWuSOJE.jpg">
-            <img src="images/Av5srWuSOJE.jpg" alt="Коллаборация">
+          <div class="show-card__gallery-item" data-src="images/optimized/Av5srWuSOJE.webp">
+            <img loading="lazy" decoding="async" src="images/optimized/Av5srWuSOJE.webp" alt="Коллаборация">
           </div>
         </div>
         <div class="show-card__body">
@@ -1124,8 +1164,9 @@ html
     </div>
   </div>
 </section>
+</main>
 
-<section class="legal">
+<section class="legal" aria-label="Правовая информация">
   <div class="container">
     <p class="legal__text">
       <strong>18+</strong> · Размещённая на сайте информация не является публичной офертой.<br>
@@ -1143,12 +1184,12 @@ html
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox">
-  <button class="lightbox__close" aria-label="Закрыть">×</button>
-  <button class="lightbox__nav lightbox__prev" aria-label="Предыдущее">‹</button>
-  <button class="lightbox__nav lightbox__next" aria-label="Следующее">›</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+  <button class="lightbox__close" type="button" aria-label="Закрыть">×</button>
+  <button class="lightbox__nav lightbox__prev" type="button" aria-label="Предыдущее фото">‹</button>
+  <button class="lightbox__nav lightbox__next" type="button" aria-label="Следующее фото">›</button>
   <div class="lightbox__counter"><span id="lightboxCurrent">1</span> / <span id="lightboxTotal">1</span></div>
-  <img class="lightbox__img" src="" alt="">
+  <img class="lightbox__img" alt="">
 </div>
 
 <script>
@@ -1193,20 +1234,46 @@ html
   const hamburger = document.getElementById('hamburger');
   const menu = document.getElementById('mobileMenu');
   if (!hamburger || !menu) return;
-  function toggleMenu(open) {
+
+  function toggleMenu(open, restoreFocus = true) {
     if (typeof open === 'undefined') open = !menu.classList.contains('is-open');
     menu.classList.toggle('is-open', open);
     hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    menu.setAttribute('aria-hidden', String(!open));
+    menu.inert = !open;
     document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      setTimeout(() => {
+        if (menu.classList.contains('is-open')) menu.querySelector('a')?.focus({ preventScroll: true });
+      }, 60);
+    } else if (restoreFocus) hamburger.focus({ preventScroll: true });
   }
+
+  menu.inert = true;
   hamburger.addEventListener('click', () => toggleMenu());
-  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) toggleMenu(false); });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMenu(false, false)));
+  menu.addEventListener('click', (e) => { if (e.target === menu) toggleMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (!menu.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); toggleMenu(false); return; }
+    if (e.key !== 'Tab') return;
+    const focusable = [...menu.querySelectorAll('a'), hamburger];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 })();
 
 (function() {
   const elements = document.querySelectorAll('.reveal');
   if (!elements.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    elements.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, index) => {
       if (entry.isIntersecting) {
@@ -1233,6 +1300,8 @@ html
 
   let images = [];
   let currentIndex = 0;
+  let lastFocused = null;
+  lightbox.inert = true;
 
   function updateNav() {
     if (images.length <= 1) {
@@ -1265,22 +1334,32 @@ html
   }
 
   function open(imageList, startIndex) {
+    if (!imageList.length) return;
+    lastFocused = document.activeElement;
     images = imageList;
     currentIndex = startIndex || 0;
     img.src = images[currentIndex].src;
     img.alt = images[currentIndex].alt || '';
     img.style.opacity = '1';
+    lightbox.inert = false;
+    lightbox.setAttribute('aria-hidden', 'false');
     lightbox.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     updateNav();
+    setTimeout(() => {
+      if (lightbox.classList.contains('is-open')) closeBtn.focus({ preventScroll: true });
+    }, 60);
   }
 
   function close() {
     lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightbox.inert = true;
     document.body.style.overflow = '';
+    if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
     setTimeout(() => {
       if (!lightbox.classList.contains('is-open')) {
-        img.src = '';
+        img.removeAttribute('src');
         images = [];
       }
     }, 400);
@@ -1298,10 +1377,24 @@ html
   });
 
   galleryItems.forEach((item, idx) => {
-    item.addEventListener('click', () => {
-      if (item._dragMoved) return;
-      open(galleryImages, idx % 30);
-    });
+    item.dataset.galleryIndex = String(idx);
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', `Открыть фото ${idx + 1} из ${galleryImages.length}`);
+  });
+
+  const galleryTrack = document.getElementById('galleryTrack');
+  galleryTrack.addEventListener('click', (e) => {
+    const item = e.target.closest('.gallery-carousel__item');
+    if (!item || item._dragMoved) return;
+    open(galleryImages, Number(item.dataset.galleryIndex || 0) % galleryImages.length);
+  });
+  galleryTrack.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const item = e.target.closest('.gallery-carousel__item');
+    if (!item) return;
+    e.preventDefault();
+    open(galleryImages, Number(item.dataset.galleryIndex || 0) % galleryImages.length);
   });
 
   const collabCard = document.querySelector('.show-card[data-gallery="collab"]');
@@ -1313,7 +1406,13 @@ html
     });
 
     collabItems.forEach((item, idx) => {
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      item.setAttribute('aria-label', `Открыть фото коллаборации ${idx + 1} из ${collabImages.length}`);
       item.addEventListener('click', () => open(collabImages, idx));
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(collabImages, idx); }
+      });
     });
   }
 
@@ -1327,9 +1426,16 @@ html
 
   document.addEventListener('keydown', (e) => {
     if (!lightbox.classList.contains('is-open')) return;
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
     if (e.key === 'ArrowRight') next();
     if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'Tab') {
+      const focusable = [closeBtn, prevBtn, nextBtn].filter(el => !el.classList.contains('is-hidden'));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 
   let startX = 0, startY = 0, isDown = false;
@@ -1365,6 +1471,7 @@ html
     originalItems.forEach(item => {
       const clone = item.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
+      clone.tabIndex = -1;
       track.appendChild(clone);
     });
   }
@@ -1380,6 +1487,8 @@ html
   let startPosition = 0;
   let resumeTimer = null;
   let lastTime = 0;
+  let isInView = true;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function applyPosition() { track.style.transform = `translate3d(${position}px, 0, 0)`; }
 
@@ -1404,7 +1513,7 @@ html
     if (!lastTime) lastTime = time;
     const dt = Math.min((time - lastTime) / 1000, 0.1);
     lastTime = time;
-    if (!isPaused) {
+    if (!isPaused && !reduceMotion && isInView && !document.hidden) {
       position -= speed * dt;
       wrapPosition();
       applyPosition();
@@ -1413,6 +1522,9 @@ html
   }
 
   requestAnimationFrame(() => { recalc(); requestAnimationFrame(tick); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { isInView = entry.isIntersecting; lastTime = 0; }).observe(carousel);
+  }
 
   function getPoint(e) {
     if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -1513,6 +1625,8 @@ html
   const iconPause = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
 
   function setPlaying(playing) {
+    playBtn.setAttribute('aria-pressed', String(playing));
+    playBtn.setAttribute('aria-label', playing ? 'Остановить аудио' : 'Слушать голос');
     if (playing) {
       playBtn.classList.add('is-playing');
       textEl.textContent = 'Стоп';
@@ -1556,7 +1670,7 @@ html
 
 (function() {
   const heroPhoto = document.getElementById('heroPhoto');
-  if (!heroPhoto) return;
+  if (!heroPhoto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let ticking = false;
   function parallax() {
     const scrollY = window.scrollY;
@@ -1577,7 +1691,8 @@ html
       e.preventDefault();
       const headerOffset = 80;
       const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-      window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: targetPosition, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   });
 })();
@@ -1585,4 +1700,3 @@ html
 
 </body>
 </html>
-```
